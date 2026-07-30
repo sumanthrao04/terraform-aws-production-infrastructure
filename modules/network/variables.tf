@@ -40,6 +40,8 @@ variable "availability_zone_count" {
     && var.availability_zone_count <= 3)
     error_message = "availability_zone_count must be between 2 and 3."
   }
+
+
 }
 
 variable "subnet_new_bits" {
@@ -100,3 +102,16 @@ variable "common_tags" {
   type = map(string)
   default = {}
   }
+
+
+ variable "map_public_ip_on_launch_public_subnets" {
+  description = "Whether to assign a public IP address to instances launched in the public subnets."
+  type = bool
+  default = true
+ }
+
+ variable "map_public_ip_on_launch_private_subnets" {
+  description = "Whether to assign a public IP address to instances launched in the public subnets."
+  type = bool
+  default = true
+ }

@@ -1,10 +1,13 @@
 provider "aws" {
-  region = "us-east-1"
+  region  = var.aws_region
+  profile = "terraform-project"
 
   default_tags {
     tags = {
-      Project   = "terraform-associate-004"
-      ManagedBy = "Terraform"
+      Project     = var.project_name
+      Environment = var.environment
+      ManagedBy   = "Terraform"
+      Repository  = "terraform-aws-production-infrastructure"
     }
   }
 }
