@@ -16,7 +16,7 @@ output "aws_region" {
 
 locals{
 
-  comman_tags = {
+  common_tags = {
     Project     = var.project_name
     Environment = var.environment
     Owner       = var.owner
@@ -35,5 +35,27 @@ module "network" {
   availability_zone_count = var.availability_zone_count
   enable_nat_gateway = var.enable_nat_gateway
   single_nat_gateway = var.single_nat_gateway
-  common_tags = local.comman_tags
+  common_tags = local.common_tags
+}
+
+module "security" {
+  source = "./modules/security"
+
+  name        = var.project_name
+  environment = var.environment
+
+  vpc_id = module.network.vpc_id
+
+  application_port = var.application_port
+  database_port    = var.database_port
+
+  alb_ingress_cidr_blocks = var.alb_ingress_cidr_blocks
+
+  enable_http  = var.enable_http
+  enable_https = var.enable_https
+
+  enable_ssh             = var.enable_ssh
+  ssh_ingress_cidr_blocks = var.ssh_ingress_cidr_blocks
+
+  common_tags = local.common_tags
 }

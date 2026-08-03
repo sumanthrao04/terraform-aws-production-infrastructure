@@ -49,3 +49,45 @@ variable "cost_center" {
   type        = string
   default     = "learning"
 }
+
+variable "application_port" {
+  description = "Port used by the application."
+  type        = number
+  default     = 8080
+}
+
+variable "database_port" {
+  description = "Port used by the database."
+  type        = number
+  default     = 3306
+}
+
+variable "alb_ingress_cidr_blocks" {
+  description = "CIDR blocks allowed to access the ALB."
+  type        = set(string)
+  default     = ["0.0.0.0/0"]
+}
+
+variable "enable_http" {
+  description = "Enable HTTP ingress to the ALB."
+  type        = bool
+  default     = true
+}
+
+variable "enable_https" {
+  description = "Enable HTTPS ingress to the ALB."
+  type        = bool
+  default     = false
+}
+
+variable "enable_ssh" {
+  description = "Enable SSH access to application EC2 instances."
+  type        = bool
+  default     = false
+}
+
+variable "ssh_ingress_cidr_blocks" {
+  description = "CIDR blocks allowed to use SSH."
+  type        = set(string)
+  default     = []
+}

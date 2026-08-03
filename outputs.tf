@@ -32,3 +32,18 @@ output "nat_gateway_ids" {
   description = "NAT Gateway IDs."
   value       = module.network.nat_gateway_ids
 }
+
+output "alb_security_group_id" {
+  description = "ALB security group ID."
+  value       = module.security.alb_security_group_id
+}
+
+output "application_security_group_id" {
+  description = "Application EC2 security group ID."
+  value       = module.security.application_security_group_id
+}
+
+output "database_security_group_id" {
+  description = "RDS security group ID."
+  value       = module.security.database_security_group_id
+}
