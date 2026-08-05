@@ -59,3 +59,16 @@ module "security" {
 
   common_tags = local.common_tags
 }
+
+
+module "iam" {
+
+  source = "./modules/iam"
+
+  name = var.project_name
+
+  environment = var.environment
+
+  common_tags = local.common_tags
+
+}

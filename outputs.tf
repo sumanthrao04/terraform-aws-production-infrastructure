@@ -47,3 +47,9 @@ output "database_security_group_id" {
   description = "RDS security group ID."
   value       = module.security.database_security_group_id
 }
+
+output "instance_profile" {
+
+  value = module.iam.instance_profile_name
+
+}
