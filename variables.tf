@@ -91,3 +91,82 @@ variable "ssh_ingress_cidr_blocks" {
   type        = set(string)
   default     = []
 }
+
+variable "alb_internal" {
+  description = "Whether the Application Load Balancer is internal."
+  type        = bool
+  default     = false
+}
+
+variable "alb_enable_http" {
+  description = "Enable the ALB HTTP listener."
+  type        = bool
+  default     = true
+}
+
+variable "alb_enable_https" {
+  description = "Enable the ALB HTTPS listener."
+  type        = bool
+  default     = false
+}
+
+variable "alb_certificate_arn" {
+  description = "ACM certificate ARN used for HTTPS."
+  type        = string
+  default     = null
+  nullable    = true
+}
+
+variable "alb_http_redirect_to_https" {
+  description = "Redirect ALB HTTP requests to HTTPS."
+  type        = bool
+  default     = false
+}
+
+variable "alb_health_check_path" {
+  description = "Application health-check endpoint."
+  type        = string
+  default     = "/health"
+}
+
+variable "alb_health_check_matcher" {
+  description = "HTTP status codes considered healthy."
+  type        = string
+  default     = "200-399"
+}
+
+variable "alb_health_check_interval" {
+  description = "Seconds between ALB health checks."
+  type        = number
+  default     = 30
+}
+
+variable "alb_health_check_timeout" {
+  description = "Health-check timeout in seconds."
+  type        = number
+  default     = 5
+}
+
+variable "alb_healthy_threshold" {
+  description = "Successful checks required for healthy status."
+  type        = number
+  default     = 2
+}
+
+variable "alb_unhealthy_threshold" {
+  description = "Failed checks required for unhealthy status."
+  type        = number
+  default     = 2
+}
+
+variable "alb_deregistration_delay" {
+  description = "Target deregistration delay in seconds."
+  type        = number
+  default     = 30
+}
+
+variable "alb_enable_deletion_protection" {
+  description = "Enable ALB deletion protection."
+  type        = bool
+  default     = false
+}

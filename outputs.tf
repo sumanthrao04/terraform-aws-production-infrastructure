@@ -53,3 +53,33 @@ output "instance_profile" {
   value = module.iam.instance_profile_name
 
 }
+
+output "alb_dns_name" {
+  description = "DNS name of the Application Load Balancer."
+  value       = module.alb.load_balancer_dns_name
+}
+
+output "alb_arn" {
+  description = "ARN of the Application Load Balancer."
+  value       = module.alb.load_balancer_arn
+}
+
+output "alb_target_group_arn" {
+  description = "ARN of the ALB target group."
+  value       = module.alb.target_group_arn
+}
+
+output "alb_http_listener_arn" {
+  description = "ARN of the HTTP listener."
+  value       = module.alb.http_listener_arn
+}
+
+output "alb_https_listener_arn" {
+  description = "ARN of the HTTPS listener."
+  value       = module.alb.https_listener_arn
+}
+
+output "application_url" {
+  description = "Default application URL."
+  value       = module.alb.application_url
+}

@@ -72,3 +72,46 @@ module "iam" {
   common_tags = local.common_tags
 
 }
+
+module "alb" {
+  source = "./modules/alb"
+
+  name        = var.project_name
+  environment = var.environment
+
+  vpc_id = module.network.vpc_id
+
+  public_subnet_ids = toset(
+    values(module.network.public_subnet_ids)
+  )
+
+  security_group_ids = toset([
+    module.security.alb_security_group_id
+  ])
+
+  internal = var.alb_internal
+
+  application_port = var.application_port
+  target_protocol  = "HTTP"
+  target_type      = "instance"
+
+  enable_http           = var.alb_enable_http
+  enable_https          = var.alb_enable_https
+  certificate_arn       = var.alb_certificate_arn
+  http_redirect_to_https = var.alb_http_redirect_to_https
+
+  health_check_path    = var.alb_health_check_path
+  health_check_matcher = var.alb_health_check_matcher
+
+  health_check_interval = var.alb_health_check_interval
+  health_check_timeout  = var.alb_health_check_timeout
+
+  healthy_threshold   = var.alb_healthy_threshold
+  unhealthy_threshold = var.alb_unhealthy_threshold
+
+  deregistration_delay = var.alb_deregistration_delay
+
+  enable_deletion_protection = var.alb_enable_deletion_protection
+
+  common_tags = local.common_tags
+}
